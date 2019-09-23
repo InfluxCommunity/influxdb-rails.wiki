@@ -19,13 +19,13 @@ You will need to update your dashboards, sorry for the inconvenience. Below you 
 | measurement: `rails.render_partial` | tag-key: `hook`, tag-value: `render_partial` |
 | measurement: `rails.render_collection` | tag-key: `hook`, tag-value: `render_collection` |
 | measurement: `rails.render_collection` | tag-key: `hook`, tag-value: `render_collection` |
-| measurement: `rails.sq` | tag-key: `hook`, tag-value: `sql` |
+| measurement: `rails.sql` | tag-key: `hook`, tag-value: `sql` |
 | measurement: `exceptions` | measurement: `exceptions` |
 
 See the [InfluxDB Key Concepts](https://docs.influxdata.com/influxdb/v1.7/concepts/key_concepts/#measurement) documentation about what measurement, tag-key, tag-value and field-key mean.
 
 ### Measurement Configuration
-As explained above, a couple of configuration variables have changed. There is no need for you to do anything after the update but we list them here for completenes.
+As explained above, a couple of configuration variables have changed. There is no need for you to do anything after the update but we list them here for completeness.
 
 The following settings in your initializer don't have an effect anymore, you can remove them.
 
