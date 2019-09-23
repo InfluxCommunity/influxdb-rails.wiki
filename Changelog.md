@@ -27,7 +27,7 @@ See the [InfluxDB Key Concepts](https://docs.influxdata.com/influxdb/v1.7/concep
 ### Measurement Configuration
 As explained above, a couple of configuration variables have changed. There is no need for you to do anything after the update but we list them here for completenes.
 
-The following settings in your initializer don't have an effect anymore, you should remove them.
+The following settings in your initializer don't have an effect anymore, you can remove them.
 
 - `series_name_for_controller_runtimes`
 - `series_name_for_view_runtimes`
