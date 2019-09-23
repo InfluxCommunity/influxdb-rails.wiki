@@ -6,9 +6,9 @@ To simplify our code base and in honor to the many Free Software exception track
 
 ## Measurement Output
 
-In version 1.0 we switched from emitting eight different measurements based on [Active Support Instrumentation](https://guides.rubyonrails.org/active_support_instrumentation.html) hooks to one measurement called `rails`. We changed this to support easier aggregation across data in the `rails` measurement, to simplify our configuration and to stay closer to the InfluxDB/Grafana nomenclature. 
+In version 1.0 we switched from emitting eight different measurements based on [Active Support Instrumentation](https://guides.rubyonrails.org/active_support_instrumentation.html) hooks to one measurement called `rails`. We changed this to support easier aggregation across data in the `rails` measurement, to simplify our configuration and to stay closer to the InfluxDB/Grafana nomenclature.
 
-Below you find a table of what moved where.
+You will need to update your dashboards. Below you find a table of what moved where.
 
 | 0.4.x  | 1.0.x (measurement: `rails`) |
 |---|---|
