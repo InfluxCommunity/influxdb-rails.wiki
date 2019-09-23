@@ -1,12 +1,12 @@
 # 1.0 Release Notes
-Version 1.0 of influxdb-rails includes not backward compatible changes to the configuration and the measurements
-it emits.
+Version 1.0 of influxdb-rails includes a couple of backward incompatible changes.
 
-## Configuration
+## Exceptions
+To simplify our code base and in honor to the many Free Software exception trackers ([errbit](https://github.com/errbit/errbit), [sentry](https://sentry.io) etc.), who do this job in a much nicer way, we have dropped the exceptions feature completely. So from this version on, we will not output anything into the `rails.exceptions` measurement anymore. We are sorry if you have relied on this and you now have to migrate to something else for exception tracking, but this was such an invasive code-path. We rather want to concentrate our resources on supporting more [ActiveSupport Instrumentation](https://guides.rubyonrails.org/active_support_instrumentation.html) hooks and data instead of this.
 
 ## Measurement Output
 
-In version 1.0 we switched from emitting eight different measurements based on [Active Support Instrumentation](https://guides.rubyonrails.org/active_support_instrumentation.html) hooks to one measurement called `rails` and one measurement called `exceptions`. We changed this to support easier aggregation across data in the `rails` measurement, to simplify our configuration and to stay closer to the InfluxDB/Grafana nomenclature. 
+In version 1.0 we switched from emitting eight different measurements based on [Active Support Instrumentation](https://guides.rubyonrails.org/active_support_instrumentation.html) hooks to one measurement called `rails`. We changed this to support easier aggregation across data in the `rails` measurement, to simplify our configuration and to stay closer to the InfluxDB/Grafana nomenclature. 
 
 Below you find a table of what moved where.
 
@@ -23,3 +23,21 @@ Below you find a table of what moved where.
 | measurement: `exceptions` | measurement: `exceptions` |
 
 See the [InfluxDB Key Concepts](https://docs.influxdata.com/influxdb/v1.7/concepts/key_concepts/#measurement) documentation about what measurement, tag-key, tag-value and field-key mean.
+
+### Measurement Configuration
+As explained above, a couple of configuration variables have changed and you need to update them.
+
+The following settings in your initializer don't have an effect anymore, you should remove them.
+
+- `series_name_for_controller_runtimes`
+- `series_name_for_view_runtimes`
+- `series_name_for_db_runtimes`
+- `series_name_for_render_template`
+- `series_name_for_render_partial`
+- `series_name_for_render_collection`
+- `series_name_for_sql`
+- `series_name_for_exceptions`
+- `series_name_for_instrumentation`
+
+And there are two new variables that you can add to your initializer. You can use `measurement_name` to influence how the measurement we send is named, the default is `rails`.
+To disable measuring some specific hook (setting `series_name_for_something = nil` in 0.4x) you can use the variable `ignored_hooks = ['sql.active_record', 'render_template.action_view']`
