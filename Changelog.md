@@ -8,7 +8,7 @@ To simplify our code base and in honor to the many Free Software exception track
 
 In version 1.0 we switched from emitting eight different measurements based on [Active Support Instrumentation](https://guides.rubyonrails.org/active_support_instrumentation.html) hooks to one measurement called `rails`. We changed this to support easier aggregation across data in the `rails` measurement, to simplify our configuration and to stay closer to the InfluxDB/Grafana nomenclature.
 
-You will need to update your dashboards. Below you find a table of what moved where.
+You will need to update your dashboards, sorry for the inconvenience. Below you find a table of what moved where.
 
 | 0.4.x  | 1.0.x (measurement: `rails`) |
 |---|---|
@@ -39,5 +39,4 @@ The following settings in your initializer don't have an effect anymore, you sho
 - `series_name_for_exceptions`
 - `series_name_for_instrumentation`
 
-And there are two new variables that you can add to your initializer. You can use `measurement_name` to influence how the measurement we send is named, the default is `rails`.
-To disable measuring some specific hook (setting `series_name_for_something = nil` in 0.4x) you can use the variable `ignored_hooks = ['sql.active_record', 'render_template.action_view']`
+And there are two new variables (with sensible defaults) that you can add to your initializer. You can use `measurement_name = 'rails'` to influence how the measurement we send is called. To disable measuring some specific hook (setting `series_name_for_something = nil` in 0.4x) you can use the variable `ignored_hooks = ['sql.active_record', 'render_template.action_view']`
