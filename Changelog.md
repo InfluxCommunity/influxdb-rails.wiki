@@ -25,7 +25,7 @@ You will need to update your dashboards, sorry for the inconvenience. Below you 
 See the [InfluxDB Key Concepts](https://docs.influxdata.com/influxdb/v1.7/concepts/key_concepts/#measurement) documentation about what measurement, tag-key, tag-value and field-key mean.
 
 ### Measurement Configuration
-As explained above, a couple of configuration variables have changed and you need to update them.
+As explained above, a couple of configuration variables have changed. There is no need for you to do anything after the update but we list them here for completenes.
 
 The following settings in your initializer don't have an effect anymore, you should remove them.
 
