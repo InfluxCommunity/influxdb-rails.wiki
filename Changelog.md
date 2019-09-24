@@ -20,7 +20,7 @@ You will need to update your dashboards, sorry for the inconvenience. Below you 
 | measurement: `rails.render_collection` | tag-key: `hook`, tag-value: `render_collection` |
 | measurement: `rails.render_collection` | tag-key: `hook`, tag-value: `render_collection` |
 | measurement: `rails.sql` | tag-key: `hook`, tag-value: `sql` |
-| measurement: `exceptions` | measurement: `exceptions` |
+| measurement: `rails.exceptions` | Not Available anymore |
 
 See the [InfluxDB Key Concepts](https://docs.influxdata.com/influxdb/v1.7/concepts/key_concepts/#measurement) documentation about what measurement, tag-key, tag-value and field-key mean.
 
