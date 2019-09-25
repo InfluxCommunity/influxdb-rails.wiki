@@ -39,4 +39,4 @@ The following settings in your initializer don't have an effect anymore, you can
 - `series_name_for_exceptions`
 - `series_name_for_instrumentation`
 
-And there are two new variables (with sensible defaults) that you can add to your initializer. You can use `measurement_name = 'rails'` to influence how the measurement we send is called. To disable measuring some specific hook (setting `series_name_for_something = nil` in 0.4x) you can use the variable `ignored_hooks = ['sql.active_record', 'render_template.action_view']`
+And there are two new variables (with sensible defaults) that you can add to your initializer. You can use `measurement_name = 'rails'` to influence how the measurement we send is called. To disable measuring some specific hook (setting `series_name_for_something = nil` in 0.4x) you can use the variable `ignored_hooks = ['sql.active_record', 'render_template.action_view']`. See [README.md#usage](https://github.com/influxdata/influxdb-rails#usage) for the list of hooks we support.
